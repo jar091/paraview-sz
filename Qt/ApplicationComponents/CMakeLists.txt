@@ -6,6 +6,7 @@ set(classes
   pqAddToFavoritesReaction
   pqAlwaysConnectedBehavior
   pqAnglePropertyWidget
+  pqANARIHidingDecorator
   pqAnimationShortcutDecorator
   pqAnimationShortcutWidget
   pqAnimationTimeToolbar

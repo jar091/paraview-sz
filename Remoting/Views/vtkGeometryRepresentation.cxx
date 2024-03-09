@@ -47,6 +47,10 @@
 #include "vtkOSPRayActorNode.h"
 #endif
 
+#if VTK_MODULE_ENABLE_VTK_RenderingAnari
+#include "vtkAnariActorNode.h"
+#endif
+
 #include <vtk_jsoncpp.h>
 #include <vtksys/SystemTools.hxx>
 
@@ -980,7 +984,13 @@ void vtkGeometryRepresentation::SetLuminosity(double val)
 {
 #if VTK_MODULE_ENABLE_VTK_RenderingRayTracing
   vtkOSPRayActorNode::SetLuminosity(val, this->Property);
-#else
+#endif
+
+#if VTK_MODULE_ENABLE_VTK_RenderingAnari
+  vtkAnariActorNode::SetLuminosity(val, this->Property);
+#endif
+
+#if !VTK_MODULE_ENABLE_VTK_RenderingRayTracing && !VTK_MODULE_ENABLE_VTK_RenderingAnari
   (void)val;
 #endif
 }

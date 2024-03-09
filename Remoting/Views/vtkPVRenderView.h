@@ -986,6 +986,13 @@ public:
    */
   void SetEnableSynchronizableActors(bool);
   bool GetEnableSynchronizableActors();
+
+  ///@{
+  /**
+   * Switches between rasterization and ANARI.
+   */
+  void SetEnableANARI(bool);
+  bool GetEnableANARI();
   ///@}
 
   ///@{
