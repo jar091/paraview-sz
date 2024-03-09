@@ -973,6 +973,14 @@ public:
 
   ///@{
   /**
+   * Switches between rasterization and ANARI.
+   */
+  void SetEnableANARI(bool);
+  bool GetEnableANARI();
+  ///@}
+
+  ///@{
+  /**
    * Switches between rasterization and ray tracing.
    */
   void SetEnableOSPRay(bool);

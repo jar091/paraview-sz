@@ -172,6 +172,9 @@ endif ()
 vtk_deprecated_setting(raytracing_default PARAVIEW_ENABLE_RAYTRACING PARAVIEW_USE_RAYTRACING "OFF")
 option(PARAVIEW_ENABLE_RAYTRACING "Build ParaView with OSPray and/or OptiX ray-tracing support" "${raytracing_default}")
 
+vtk_deprecated_setting(anari_default PARAVIEW_ENABLE_ANARI PARAVIEW_USE_ANARI "OFF")
+option(PARAVIEW_ENABLE_ANARI "Build ParaView with ANARI support" "${anari_default}")
+
 set(paraview_web_default ON)
 if (PARAVIEW_USE_PYTHON AND WIN32)
   include(ParaViewFindPythonModules)
@@ -387,6 +390,11 @@ paraview_require_module(
 paraview_require_module(
   CONDITION PARAVIEW_ENABLE_RAYTRACING AND PARAVIEW_ENABLE_RENDERING
   MODULES   VTK::RenderingRayTracing
+  EXCLUSIVE)
+
+paraview_require_module(
+  CONDITION PARAVIEW_ENABLE_ANARI AND PARAVIEW_ENABLE_RENDERING
+  MODULES   VTK::RenderingAnari
   EXCLUSIVE)
 
 paraview_require_module(
@@ -677,6 +685,7 @@ if (NOT PARAVIEW_ENABLE_RENDERING)
   endfunction ()
 
   _paraview_rendering_option_conflict(PARAVIEW_ENABLE_RAYTRACING raytracing)
+  _paraview_rendering_option_conflict(PARAVIEW_ENABLE_ANARI anari)
   _paraview_rendering_option_conflict(PARAVIEW_USE_QT Qt)
 endif()
 

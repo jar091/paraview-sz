@@ -6,6 +6,7 @@
 #include "vtk3DWidgetRepresentation.h"
 #include "vtkAbstractMapper.h"
 #include "vtkAlgorithmOutput.h"
+#include "vtkAnariPass.h"
 #include "vtkBoundingBox.h"
 #include "vtkCamera.h"
 #include "vtkCameraOrientationRepresentation.h"
@@ -100,6 +101,10 @@
 #include "vtkOSPRayRendererNode.h"
 #endif
 
+#if VTK_MODULE_ENABLE_VTK_RenderingAnari
+#include "vtkAnariPass.h"
+#endif
+
 #include <cassert>
 #include <map>
 #include <set>
@@ -125,6 +130,10 @@ public:
   vtkSmartPointer<vtkOSPRayPass> OSPRayPass = nullptr;
 #endif
 
+#if VTK_MODULE_ENABLE_VTK_RenderingAnari
+  vtkSmartPointer<vtkAnariPass> AnariPass = nullptr;
+#endif
+
   vtkSmartPointer<vtkImageProcessingPass> SavedImageProcessingPass;
   vtkNew<vtkToneMappingPass> ToneMappingPass;
   vtkSmartPointer<vtkRenderPass> SavedRenderPass;
@@ -133,6 +142,8 @@ public:
   // and EndValueCapture.
   vtkNew<vtkValuePass> ValuePasses;
   std::unique_ptr<ValuePassStateT> ValuePassState;
+
+  bool IsInANARI;
 
   bool IsInOSPRay;
   bool OSPRayShadows;
@@ -325,6 +336,8 @@ vtkPVRenderView::vtkPVRenderView()
   , ServerStereoType(VTK_STEREOTYPE_SAME_AS_CLIENT)
 {
   this->Internals = new vtkInternals();
+  this->Internals->IsInANARI = false;
+
   this->Internals->IsInOSPRay = false;
   this->Internals->OSPRayShadows = false;
   this->Internals->OSPRayDenoise = true;
@@ -3422,6 +3435,47 @@ void vtkPVRenderView::SetViewTime(double value)
   vtkOSPRayRendererNode::SetViewTime(value, ren);
 #endif
   this->Superclass::SetViewTime(value);
+}
+
+//----------------------------------------------------------------------------
+void vtkPVRenderView::SetEnableANARI(bool v)
+{
+#if VTK_MODULE_ENABLE_VTK_RenderingAnari
+  if (v && !this->Internals->AnariPass)
+  {
+    this->Internals->AnariPass = vtkSmartPointer<vtkAnariPass>::New();
+  }
+  // TODO check if even supported
+  if (this->Internals->IsInANARI == v)
+  {
+    return;
+  }
+  this->Internals->IsInANARI = v;
+  vtkRenderer* ren = this->GetRenderer();
+  if (v)
+  {
+    this->Internals->SavedRenderPass = this->SynchronizedRenderers->GetRenderPass();
+    this->SynchronizedRenderers->SetRenderPass(this->Internals->AnariPass.GetPointer());
+  }
+  else
+  {
+    ren->SetUseShadows(false);
+    this->SynchronizedRenderers->SetRenderPass(this->Internals->SavedRenderPass);
+  }
+  this->Modified();
+#else
+  if (v)
+  {
+    vtkWarningMacro("Refusing to enable ANARI since either the client or "
+                    "server does not have it.");
+  }
+#endif
+}
+
+//----------------------------------------------------------------------------
+bool vtkPVRenderView::GetEnableANARI()
+{
+  return this->Internals->IsInANARI;
 }
 
 //----------------------------------------------------------------------------

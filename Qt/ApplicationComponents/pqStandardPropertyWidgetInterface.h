@@ -100,6 +100,7 @@ public:
    * \li \c ShowWidgetDecorator : pqShowWidgetDecorator
    * \li \c InputDataTypeDecorator : pqInputDataTypeDecorator
    * \li \c GenericDecorator: pqGenericPropertyWidgetDecorator
+   * \li \c ANARIHidingDecorator: pqANARIHidingDecorator
    * \li \c OSPRayHidingDecorator: pqOSPRayHidingDecorator
    * \li \c MultiComponentsDecorator: pqMultiComponentsDecorator
    * \li \c CompositeDecorator: pqCompositePropertyWidgetDecorator

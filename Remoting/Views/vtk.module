@@ -65,6 +65,7 @@ OPTIONAL_DEPENDS
   VTK::FiltersOpenTURNS
   VTK::ParallelMPI
   VTK::RenderingRayTracing
+  VTK::RenderingAnari
   VTK::vtkm
 TEST_DEPENDS
   ParaView::RemotingApplication

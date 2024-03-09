@@ -29,6 +29,7 @@ OPTIONAL_DEPENDS
   VTK::Python
   VTK::PythonInterpreter
   VTK::RenderingRayTracing
+  VTK::RenderingAnari
   VTK::WrappingPythonCore
 TEST_DEPENDS
   ParaView::RemotingApplication
