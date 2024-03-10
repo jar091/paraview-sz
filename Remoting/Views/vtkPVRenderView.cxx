@@ -6,7 +6,6 @@
 #include "vtk3DWidgetRepresentation.h"
 #include "vtkAbstractMapper.h"
 #include "vtkAlgorithmOutput.h"
-#include "vtkAnariPass.h"
 #include "vtkBoundingBox.h"
 #include "vtkCamera.h"
 #include "vtkCameraOrientationRepresentation.h"
@@ -103,6 +102,7 @@
 
 #if VTK_MODULE_ENABLE_VTK_RenderingAnari
 #include "vtkAnariPass.h"
+#include "vtkAnariRendererNode.h"
 #endif
 
 #include <cassert>
@@ -3452,6 +3452,7 @@ void vtkPVRenderView::SetEnableANARI(bool v)
   }
   this->Internals->IsInANARI = v;
   vtkRenderer* ren = this->GetRenderer();
+  vtkAnariRendererNode::SetLibraryName("environment", ren);
   if (v)
   {
     this->Internals->SavedRenderPass = this->SynchronizedRenderers->GetRenderPass();
