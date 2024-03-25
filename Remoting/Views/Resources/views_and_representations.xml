@@ -3036,6 +3036,57 @@
           <PropertyWidgetDecorator type="ANARIHidingDecorator" />
         </Hints>
       </IntVectorProperty>
+      <IntVectorProperty
+          name="SamplesPerPixelANARI"
+          command="SetSamplesPerPixel"
+          default_values="1"
+          animateable="0"
+          number_of_elements="1">
+        <IntRangeDomain
+            min="1"
+            name="range"/>
+        <Documentation>Set the number of primary rays that ray tracers
+        shoot per pixel.</Documentation>
+        <Hints>
+          <PropertyWidgetDecorator type="ANARIHidingDecorator" />
+          <PropertyWidgetDecorator type="GenericDecorator"
+                                   mode="visibility"
+                                   property="EnableANARI"
+                                   values="1" />
+        </Hints>
+      </IntVectorProperty>
+      <DoubleVectorProperty
+          name="AmbientColor"
+          label="Ambient Color"
+          command="SetAmbientColor"
+          default_values="1.0 1.0 1.0"
+          animateable="0"
+          number_of_elements="3">
+        <Documentation>Ambient radiance in linear RGB.</Documentation>
+        <Hints>
+          <PropertyWidgetDecorator type="ANARIHidingDecorator" />
+          <PropertyWidgetDecorator type="GenericDecorator"
+                                   mode="visibility"
+                                   property="EnableANARI"
+                                   values="1" />
+        </Hints>
+      </DoubleVectorProperty>
+      <DoubleVectorProperty
+          name="AmbientIntensity"
+          label="Ambient Intensity"
+          command="SetAmbientIntensity"
+          default_values="1.0"
+          animateable="0"
+          number_of_elements="1">
+        <Documentation>Ambient intensity scale.</Documentation>
+        <Hints>
+          <PropertyWidgetDecorator type="ANARIHidingDecorator" />
+          <PropertyWidgetDecorator type="GenericDecorator"
+                                   mode="visibility"
+                                   property="EnableANARI"
+                                   values="1" />
+        </Hints>
+      </DoubleVectorProperty>
       <IntVectorProperty name="EnableOSPRay"
           label="Enable Ray Tracing"
           command="SetEnableOSPRay"

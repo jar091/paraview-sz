@@ -1018,6 +1018,18 @@ public:
   ///@}
   ///@{
   /**
+   * Sets the ambient color that ANARI uses.
+   */
+  void SetAmbientColor(double x, double y, double z);
+  ///@}
+  ///@{
+  /**
+   * Sets the ambient intensity scale that ANARI uses.
+   */
+  void SetAmbientIntensity(double v);
+  ///@}
+  ///@{
+  /**
    * Sets the depth of monte carlo samples on the path tracer
    */
   void SetRouletteDepth(int);

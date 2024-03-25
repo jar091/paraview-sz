@@ -3676,6 +3676,29 @@ void vtkPVRenderView::SetAmbientOcclusionSamples(int v)
 #endif
 }
 
+void vtkPVRenderView::SetAmbientColor(double x, double y, double z)
+{
+#if VTK_MODULE_ENABLE_VTK_RenderingAnari
+  vtkRenderer* ren = this->GetRenderer();
+  double rgb[3] = { x, y, z };
+  vtkAnariRendererNode::SetAmbientColor(&rgb[0], ren);
+#else
+  (void)x;
+  (void)y;
+  (void)z;
+#endif
+}
+
+void vtkPVRenderView::SetAmbientIntensity(double v)
+{
+#if VTK_MODULE_ENABLE_VTK_RenderingAnari
+  vtkRenderer* ren = this->GetRenderer();
+  vtkAnariRendererNode::SetAmbientIntensity(v, ren);
+#else
+  (void)v;
+#endif
+}
+
 //----------------------------------------------------------------------------
 int vtkPVRenderView::GetAmbientOcclusionSamples()
 {
@@ -3712,11 +3735,15 @@ int vtkPVRenderView::GetRouletteDepth()
 //----------------------------------------------------------------------------
 void vtkPVRenderView::SetSamplesPerPixel(int v)
 {
-#if VTK_MODULE_ENABLE_VTK_RenderingRayTracing
   vtkRenderer* ren = this->GetRenderer();
+#if VTK_MODULE_ENABLE_VTK_RenderingRayTracing
   vtkOSPRayRendererNode::SetSamplesPerPixel(v, ren);
 #else
   (void)v;
+#endif
+
+#if VTK_MODULE_ENABLE_VTK_RenderingAnari
+  vtkAnariRendererNode::SetSamplesPerPixel(v, ren);
 #endif
 }
 
