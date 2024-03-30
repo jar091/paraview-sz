@@ -3668,12 +3668,15 @@ bool vtkPVRenderView::GetShadows()
 //----------------------------------------------------------------------------
 void vtkPVRenderView::SetAmbientOcclusionSamples(int v)
 {
-#if VTK_MODULE_ENABLE_VTK_RenderingRayTracing
   vtkRenderer* ren = this->GetRenderer();
+#if VTK_MODULE_ENABLE_VTK_RenderingRayTracing
   vtkOSPRayRendererNode::SetAmbientSamples(v, ren);
-#else
-  (void)v;
 #endif
+
+#if VTK_MODULE_ENABLE_VTK_RenderingAnari
+  vtkAnariRendererNode::SetAmbientSamples(v, ren);
+#endif
+  (void)v;
 }
 
 void vtkPVRenderView::SetAmbientColor(double x, double y, double z)
