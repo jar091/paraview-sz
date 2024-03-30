@@ -10,6 +10,10 @@
 #include "vtkOSPRayLightNode.h"
 #endif
 
+#if VTK_MODULE_ENABLE_VTK_RenderingAnari
+#include "vtkAnariLightNode.h"
+#endif
+
 vtkInformationKeyMacro(vtkPVLight, LIGHT_NAME, String);
 
 vtkStandardNewMacro(vtkPVLight);
@@ -30,9 +34,11 @@ void vtkPVLight::SetRadius(double r)
 {
 #if VTK_MODULE_ENABLE_VTK_RenderingRayTracing
   vtkOSPRayLightNode::SetRadius(r, this);
-#else
-  (void)r;
 #endif
+#if VTK_MODULE_ENABLE_VTK_RenderingAnari
+  vtkAnariLightNode::SetRadius(r, this);
+#endif
+  (void)r;
 }
 
 //----------------------------------------------------------------------------
@@ -60,12 +66,15 @@ void vtkPVLight::SetLightType(int t)
 #if VTK_MODULE_ENABLE_VTK_RenderingRayTracing
     vtkOSPRayLightNode::SetIsAmbient(0, this);
 #endif
+#if VTK_MODULE_ENABLE_VTK_RenderingAnari
+    vtkAnariLightNode::SetIsAmbient(0, this);
+#endif
   }
   else
   {
     this->Superclass::SetLightType(VTK_LIGHT_TYPE_HEADLIGHT);
-#if VTK_MODULE_ENABLE_VTK_RenderingRayTracing
-    vtkOSPRayLightNode::SetIsAmbient(1, this);
+#if VTK_MODULE_ENABLE_VTK_RenderingAnari
+    vtkAnariLightNode::SetIsAmbient(1, this);
 #endif
   }
 }
