@@ -3854,6 +3854,26 @@ bool vtkPVRenderView::GetOSPRayContinueStreaming()
 }
 
 //----------------------------------------------------------------------------
+bool vtkPVRenderView::GetANARIContinueStreaming()
+{
+#if VTK_MODULE_ENABLE_VTK_RenderingAnari
+  if (!this->Internals->IsInANARI)
+  {
+    return false;
+  }
+  //this->Internals->ANARICount++;
+  bool keep_going = true;//this->Internals->ANARICount < this->GetMaxFrames();
+  if (!keep_going)
+  {
+    //this->Internals->ANARICount = 0;
+  }
+  return keep_going;
+#else
+  return false;
+#endif
+}
+
+//----------------------------------------------------------------------------
 void vtkPVRenderView::SetBackgroundNorth(double x, double y, double z)
 {
 #if VTK_MODULE_ENABLE_VTK_RenderingRayTracing

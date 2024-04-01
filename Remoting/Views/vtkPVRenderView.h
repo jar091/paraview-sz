@@ -1054,6 +1054,10 @@ public:
    * Has OSPRay reached the max frames?
    */
   bool GetOSPRayContinueStreaming();
+  /**
+   * Has ANARI reached the max frames?
+   */
+  bool GetANARIContinueStreaming();
   ///@{
   /**
    * Controls whether to use image denoising to improve appearance.

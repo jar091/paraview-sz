@@ -388,13 +388,14 @@ bool vtkSMRenderViewProxy::StreamingUpdate(bool render_if_needed)
   // Now fetch any pieces that the server streamed back to the client.
   bool something_delivered = this->GetDeliveryManager()->DeliverStreamedPieces();
   bool OSPRayNotDone = view->GetOSPRayContinueStreaming();
-  if (render_if_needed && (something_delivered || OSPRayNotDone))
+  bool ANARINotDone = view->GetANARIContinueStreaming();
+  if (render_if_needed && (something_delivered || OSPRayNotDone || ANARINotDone))
   {
     this->StillRender();
   }
 
   this->GetSession()->CleanupPendingProgress();
-  return something_delivered || OSPRayNotDone;
+  return something_delivered || OSPRayNotDone || ANARINotDone;
 }
 
 //-----------------------------------------------------------------------------
